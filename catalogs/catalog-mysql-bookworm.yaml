@@ -7,8 +7,8 @@ spec:
   flavor: mysql
   images:
     - series: "8.0"
-      image: ghcr.io/cnmsql/cnmsql-instance:8.0.46-202611181251-bookworm@sha256:71a42910a7290303eb27db754e49e1abb6a22072d3e31da8a88401d58ede76c9
+      image: ghcr.io/cnmsql/cnmsql-instance:8.0.46-202611191534-bookworm@sha256:3735ab66562053bff2e2710e87b610c62ad00bc3d31136a456aa89a0fb5e6b0e
     - series: "8.4"
-      image: ghcr.io/cnmsql/cnmsql-instance:8.4.11-202611191525-bookworm@sha256:7a91c8a024334a0933f56bb8eac1f2b2049b6a9646de83ad70e71aa041050946
+      image: ghcr.io/cnmsql/cnmsql-instance:8.4.11-202611191534-bookworm@sha256:ad20445f0e2c9b28dc1684f287a2c0ef0a296c8f657f93d31d73ae1e1aebce57
     - series: "9.7"
-      image: ghcr.io/cnmsql/cnmsql-instance:9.7.2-202611191530-bookworm@sha256:f88af6de8500f3b5a13c0e4c02d7b10a37a5c2cd214291413aa7da3ca9fd47bc
+      image: ghcr.io/cnmsql/cnmsql-instance:9.7.2-202611281815-bookworm@sha256:54b1f7fc7aa5b42108fc615393708f5e91f68e75dd9c29aaf3956571f5b5c9d1
