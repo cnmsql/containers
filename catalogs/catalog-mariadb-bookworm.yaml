@@ -7,10 +7,10 @@ spec:
   flavor: mariadb
   images:
     - series: "10.11"
-      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:10.11.20-202611191530-bookworm@sha256:271b76dfd802db821ec7fb704ba41eb94193f53fb286a59062b1de168261eefa
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:10.11.20-202611281820-bookworm@sha256:798e017cdc428a076469f951767d64bcc43358333d9042816d84efa79b5f5b57
     - series: "11.4"
-      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.4.14-202611191530-bookworm@sha256:0253b103c21db31b852c47d5f1a4c0c4ad3d64a87f160598a9dda0e765cfbdb9
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.4.14-202611281820-bookworm@sha256:e76095da6a2bb549736441cde867bc55543fc100b12816f458e5f50a043e8d2c
     - series: "11.8"
-      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.8.10-202611191530-bookworm@sha256:3c456f16715f8a570fb216364ba2ee63ac18bfad326febdc6137b2e6c57c9c5c
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.8.10-202611281820-bookworm@sha256:651ceede9d78a0c48e7e57c6c92c409df7c29b69f389fee47135322fce2535b4
     - series: "12.3"
-      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.3.4-202611191530-bookworm@sha256:ea0ee44a7c28532e14adec1d813355b2109b84a6fedf1a584fd98167ff49f2b9
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.3.4-202611281820-bookworm@sha256:5ec23f82917fb80ffa2a372d1701996bb6763037ff5f81c1f681240f26ec22a0
