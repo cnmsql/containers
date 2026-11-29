@@ -1,0 +1,12 @@
+# Binaries the cnmsql pooler manager executes in the ProxySQL image.
+# images/check-tools.sh runs every built image against this list and fails the
+# build when a binary is missing or its probe does not exit 0. Same format as
+# images/required-tools.txt.
+#
+# The manager (copied in by the operator) starts ProxySQL and talks to its admin
+# interface over its own MySQL driver; it runs nothing else from the image.
+#
+# Keep in sync with pkg/pooler in cnmsql/cnmsql.
+
+# The proxy: `proxysql --foreground --exit-on-error -c <cfg> -D <datadir>`.
+proxysql

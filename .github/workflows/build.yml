@@ -1,15 +1,17 @@
 name: Build Instance Images
 
-# Builds every image docker-bake.hcl defines, one job per image and platform on
-# native runners, and runs the required-tools, version and smoke checks.
+# Builds every image docker-bake.hcl defines (the instance images and the
+# ProxySQL Pooler image), one job per image and platform on native runners, and
+# runs the required-tools, version and smoke checks.
 #
 # Pull requests (Renovate's included) and branches build and check everything
 # and publish nothing. On main, only the images whose inputs changed since
 # they were last published are rebuilt; they are pushed with an SBOM and
 # provenance, signed with cosign (keyless, this workflow's OIDC identity), and
-# the ClusterImageCatalog manifests in catalogs/ are regenerated.
+# the ClusterImageCatalog manifests in catalogs/ are regenerated (instance
+# images only).
 #
-# See design/001-image-supply-chain.md.
+# See design/001-image-supply-chain.md and design/002-proxysql-image.md.
 
 on:
   push:

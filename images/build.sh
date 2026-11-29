@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Build, check and (optionally) push instance images for one platform.
+# Build, check and (optionally) push images for one platform.
 #
 # Every target is built for a single platform, loaded into the local image
 # store and checked before anything is pushed:
 #
-#   1. check-tools.sh   every binary the instance manager runs is present;
-#   2. version check    the server reports the version pinned in docker-bake.hcl;
-#   3. smoke.sh         init, write, physical backup, prepare, restore, read.
+#   1. check-tools.sh   every binary the manager runs is present;
+#   2. version check    the server (or proxysql) reports the version pinned in
+#                       docker-bake.hcl;
+#   3. smoke.sh         instance images: init, write, physical backup, prepare,
+#                       restore, read. ProxySQL: start it as the operator does
+#                       and read admin-version from the admin interface.
 #
 # With --push the same target is then pushed by digest (no tags) with an SBOM
 # and max-mode provenance attached, and the digest is written to
@@ -75,7 +78,8 @@ build_one() {
   bin="$(server_binary "${flavor}")"
   reported="$(docker run --rm --network none --entrypoint "${bin}" "${local_ref}" --version)" || return 1
   echo ">> ${reported}"
-  if ! grep -qE "Ver ${server//./\\.}[-_ ]" <<<"${reported}"; then
+  # mysqld/mariadbd: "Ver 8.4.11-11 ..."; proxysql: "ProxySQL version 3.0.13-...".
+  if ! grep -qE "(Ver|version) ${server//./\\.}[-_ ,]" <<<"${reported}"; then
     echo "!! ${bin} does not report the pinned version ${server}" >&2
     return 1
   fi

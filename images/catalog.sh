@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Write the ClusterImageCatalog manifests for the published images, one per
-# flavor and distro: catalogs/catalog-<flavor>-<distro>.yaml.
+# Write the ClusterImageCatalog manifests for the published instance images,
+# one per flavor and distro: catalogs/catalog-<flavor>-<distro>.yaml. Only the
+# "instances" bake group is listed; the ProxySQL (Pooler) image is in no
+# catalog.
 #
 # Each entry points at the newest build of the pinned server version by its
 # immutable tag and digest, read back from the registry, so applying a catalog
@@ -20,7 +22,7 @@ mkdir -p "${out}"
 work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
 
-for t in $(bake_targets); do
+for t in $(bake_targets instances); do
   json="$(target_json "$t")"
   current="$(jq -r '.tags[1]' <<<"$json")"
   labels="$(published_labels "${current}")"

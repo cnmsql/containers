@@ -1,0 +1,93 @@
+# check=skip=InvalidDefaultArgInFrom
+# (The base image has no default on purpose: docker-bake.hcl pins it by digest.)
+# ProxySQL image for the cnmsql Pooler.
+#
+# The operator runs this image with its own manager as the container command
+# (/controller/manager pooler run, copied in by an init container). The
+# manager writes proxysql.cnf and starts
+#
+#   proxysql --foreground --exit-on-error -c <config> -D /var/lib/proxysql
+#
+# from PATH. That binary is all the image has to provide: the manager talks to
+# the admin interface over its own MySQL driver, so there is no mysql client,
+# and nothing in the pod runs a shell. See design/002-proxysql-image.md.
+#
+# The ProxySQL package is the upstream Debian .deb from the GitHub release,
+# downloaded by URL and verified against the sha256 pinned in docker-bake.hcl
+# for each architecture. Build through bake rather than by hand:
+#
+#   docker buildx bake proxysql-3-0-bookworm --load
+#
+# The image runs as an unprivileged user (uid 999, the uid the operator runs
+# the pooler pod with); ProxySQL never needs root, and every port it binds is
+# above 1024.
+
+ARG BASE_IMAGE
+
+# One stage per architecture, each holding only that architecture's pinned
+# package. BuildKit builds only the stage the target platform selects below.
+FROM scratch AS deb-amd64
+ARG PROXYSQL_DEB_DISTRO
+ARG PROXYSQL_TAG_AMD64
+ARG PROXYSQL_SHA256_AMD64
+ADD --checksum=sha256:${PROXYSQL_SHA256_AMD64} \
+    https://github.com/sysown/proxysql/releases/download/${PROXYSQL_TAG_AMD64}/proxysql_${PROXYSQL_TAG_AMD64#v}-${PROXYSQL_DEB_DISTRO}_amd64.deb \
+    /proxysql.deb
+
+FROM scratch AS deb-arm64
+ARG PROXYSQL_DEB_DISTRO
+ARG PROXYSQL_TAG_ARM64
+ARG PROXYSQL_SHA256_ARM64
+ADD --checksum=sha256:${PROXYSQL_SHA256_ARM64} \
+    https://github.com/sysown/proxysql/releases/download/${PROXYSQL_TAG_ARM64}/proxysql_${PROXYSQL_TAG_ARM64#v}-${PROXYSQL_DEB_DISTRO}_arm64.deb \
+    /proxysql.deb
+
+# TARGETARCH is predefined for FROM lines (amd64, arm64).
+FROM deb-${TARGETARCH} AS deb
+
+FROM ${BASE_IMAGE}
+
+# Fixed, unprivileged identity. Created before the package is installed so its
+# postinst reuses it instead of allocating a dynamic system uid. The data dir
+# is owned by gid 0 (root group) and group-writable, like the instance images,
+# so the image also works under arbitrary-uid platforms (OpenShift).
+ARG PROXYSQL_UID=999
+ARG PROXYSQL_GID=999
+
+# The package is bind-mounted from the verified stage, so the .deb itself never
+# lands in a layer.
+RUN --mount=type=bind,from=deb,target=/deb \
+    set -eux; \
+    export DEBIAN_FRONTEND=noninteractive; \
+    groupadd -g "${PROXYSQL_GID}" proxysql; \
+    useradd -u "${PROXYSQL_UID}" -g proxysql -s /usr/sbin/nologin -d /var/lib/proxysql -M proxysql; \
+    apt-get update; \
+    # Pulls in only the package's own Debian dependencies (libgnutls30, which
+    # the slim base already ships).
+    apt-get install -y --no-install-recommends /deb/proxysql.deb; \
+    # Trim everything the pooler does not need at runtime:
+    #   - docs/man/locale: never read in a running pod;
+    #   - the sample /etc/proxysql.cnf (admin:admin on 0.0.0.0:6032): the
+    #     manager always passes its own -c, and a proxysql started without one
+    #     must not come up with default credentials;
+    #   - systemd units and logrotate config: the manager is the supervisor;
+    #   - the Galera checker scripts: shell/perl, unused by cnmsql.
+    rm -rf \
+        /usr/share/doc /usr/share/doc-base /usr/share/man /usr/share/info \
+        /usr/share/lintian /usr/share/locale \
+        /etc/proxysql.cnf /etc/logrotate.d/proxysql \
+        /lib/systemd/system/proxysql.service /lib/systemd/system/proxysql-initial.service \
+        /usr/share/proxysql \
+        /var/lib/apt/lists/* /var/cache/apt/* /var/log/apt/* /var/log/dpkg.log; \
+    # An empty, proxysql-owned datadir; the pod mounts an emptyDir over it.
+    rm -rf /var/lib/proxysql; \
+    mkdir -p /var/lib/proxysql; \
+    chown "${PROXYSQL_UID}:0" /var/lib/proxysql; \
+    chmod 0770 /var/lib/proxysql
+
+USER ${PROXYSQL_UID}
+WORKDIR /var/lib/proxysql
+
+# The operator always sets the command. A bare `docker run` prints the version
+# instead of starting ProxySQL without a config.
+CMD ["proxysql", "--version"]
