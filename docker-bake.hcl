@@ -1,4 +1,5 @@
-# Build definition for the cnmsql instance images.
+# Build definition for the cnmsql images: the instance images and the ProxySQL
+# (Pooler) image.
 #
 # This file is the single source of truth for what goes into every image: the
 # base image digest and the exact server/backup package versions are pinned
@@ -162,6 +163,39 @@ variable "MARIADB" {
 }
 
 # --------------------------------------------------------------------------
+# ProxySQL (the cnmsql Pooler image)
+#
+# The upstream Debian package from the sysown/proxysql GitHub release, pinned
+# per architecture by release tag and the package's sha256. Renovate bumps the
+# tag and the checksum together (github-release-attachments reads the new
+# release's SHA256SUMS), held to the stable 3.0.x tier: 3.1.x and 4.0.x are
+# different upstream tiers and a new entry here, not a bump. Both architectures
+# must carry the same tag; the build checks each one's binary reports the
+# version in the tags. See design/002-proxysql-image.md.
+# --------------------------------------------------------------------------
+
+variable "PROXYSQL" {
+  default = [
+    {
+      series = "3.0"
+      distro = "bookworm"
+      # renovate: datasource=github-release-attachments depName=proxysql-3.0-amd64 packageName=sysown/proxysql
+      amd64 = { tag = "v3.0.13", sha256 = "05b3c8597431dbf60fca38729600c1d756d88f0c877a6532b66aeaed6135b728" }
+      # renovate: datasource=github-release-attachments depName=proxysql-3.0-arm64 packageName=sysown/proxysql
+      arm64     = { tag = "v3.0.13", sha256 = "5debf5c434fd64884edd0d9c658c64c32994eb0b023991f73fae56c7c9864f02" }
+      platforms = ["linux/amd64", "linux/arm64"]
+    },
+  ]
+}
+
+# The distro name in ProxySQL's package file names, per Debian release.
+variable "PROXYSQL_DEB_DISTROS" {
+  default = {
+    bookworm = "debian12"
+  }
+}
+
+# --------------------------------------------------------------------------
 # Tags and labels
 # --------------------------------------------------------------------------
 
@@ -223,6 +257,11 @@ function "target_name" {
 # --------------------------------------------------------------------------
 
 group "default" {
+  targets = ["instances", "proxysql"]
+}
+
+# The database instance images: the ones the ClusterImageCatalogs list.
+group "instances" {
   targets = ["mysql", "mariadb"]
 }
 
@@ -268,5 +307,28 @@ target "mariadb" {
   labels = labels(
     "mariadb", "cnmsql-mariadb-instance", "Slim MariaDB instance image for the cnmsql operator",
     e.series, regex_replace(e.package_version, "^([0-9]+:)?([0-9.]+).*$", "$2"), e.distro, BASES[e.distro],
+  )
+}
+
+# The Pooler image. Not an instance image: it is in no ClusterImageCatalog, and
+# the operator picks it by its --pooler-image flag or a Pooler's spec.imageName.
+target "proxysql" {
+  name       = target_name("proxysql", e.series, e.distro)
+  matrix     = { e = PROXYSQL }
+  context    = "."
+  dockerfile = "Dockerfile.proxysql"
+  platforms  = e.platforms
+  args = {
+    BASE_IMAGE            = BASES[e.distro]
+    PROXYSQL_DEB_DISTRO   = PROXYSQL_DEB_DISTROS[e.distro]
+    PROXYSQL_TAG_AMD64    = e.amd64.tag
+    PROXYSQL_SHA256_AMD64 = e.amd64.sha256
+    PROXYSQL_TAG_ARM64    = e.arm64.tag
+    PROXYSQL_SHA256_ARM64 = e.arm64.sha256
+  }
+  tags = tags("cnmsql-proxysql", e.series, trimprefix(e.amd64.tag, "v"), e.distro)
+  labels = labels(
+    "proxysql", "cnmsql-proxysql", "ProxySQL image for the cnmsql Pooler",
+    e.series, trimprefix(e.amd64.tag, "v"), e.distro, BASES[e.distro],
   )
 }

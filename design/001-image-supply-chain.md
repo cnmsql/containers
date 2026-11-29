@@ -230,7 +230,8 @@ After the publish jobs, job `catalogs` runs `images/catalog.sh` and commits
 `catalogs/catalog-<flavor>-<distro>.yaml` to main (paths-ignored by the build
 workflow). Each is a `ClusterImageCatalog` named `cnmsql-<flavor>-<distro>`
 whose entries point at the newest build of each series by immutable tag and
-digest:
+digest. Only the `instances` bake group is listed; the ProxySQL image
+([002](002-proxysql-image.md)) is in no catalog:
 
 ```yaml
 - series: "8.4"

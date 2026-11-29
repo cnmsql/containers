@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Keeps every pin in docker-bake.hcl and the workflows current. See design/001-image-supply-chain.md.",
+  "description": "Keeps every pin in docker-bake.hcl and the workflows current. See design/001-image-supply-chain.md and design/002-proxysql-image.md.",
   "extends": [
     "config:recommended",
     "helpers:pinGitHubActionDigests"
@@ -19,6 +19,14 @@
     },
     {
       "customType": "regex",
+      "description": "ProxySQL Debian packages pinned by GitHub release tag and sha256 in docker-bake.hcl; the new checksum comes from the new release's SHA256SUMS",
+      "managerFilePatterns": ["/(^|/)docker-bake\\.hcl$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>github-release-attachments)\\s+depName=(?<depName>\\S+)\\s+packageName=(?<packageName>\\S+)\\s*\\n\\s*\\w+\\s*=\\s*\\{\\s*tag\\s*=\\s*\"(?<currentValue>[^\"]+)\"\\s*,\\s*sha256\\s*=\\s*\"(?<currentDigest>[a-f0-9]{64})\"\\s*\\}"
+      ]
+    },
+    {
+      "customType": "regex",
       "description": "Base and test images pinned by digest in docker-bake.hcl and images/common.sh",
       "managerFilePatterns": ["/(^|/)docker-bake\\.hcl$/", "/(^|/)images/common\\.sh$/"],
       "matchStrings": [
@@ -29,7 +37,7 @@
   ],
   "packageRules": [
     {
-      "description": "Instance image pins: never automerge, the PR build and smoke test are the gate and merging publishes",
+      "description": "Image pins: never automerge, the PR build and smoke test are the gate and merging publishes",
       "matchManagers": ["custom.regex"],
       "automerge": false,
       "addLabels": ["images"]
@@ -58,6 +66,13 @@
       "matchDepNames": ["/^mysql-9\\.7-(server|xtrabackup)$/"],
       "groupName": "percona 9.7",
       "commitMessageTopic": "Percona 9.7 packages"
+    },
+    {
+      "description": "ProxySQL 3.0: stay on the stable 3.0.x tier (3.1.x and 4.0.x are separate upstream tiers, so a new PROXYSQL entry rather than a bump); both architectures move in one PR so the image is rebuilt once",
+      "matchDepNames": ["/^proxysql-3\\.0-(amd64|arm64)$/"],
+      "allowedVersions": "/^v?3\\.0\\.[0-9]+$/",
+      "groupName": "proxysql 3.0",
+      "commitMessageTopic": "ProxySQL 3.0"
     }
   ]
 }

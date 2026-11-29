@@ -47,6 +47,7 @@ tools_file() {
   case "$1" in
     mysql) echo "${repo_root}/images/required-tools.txt" ;;
     mariadb) echo "${repo_root}/images/mariadb-required-tools.txt" ;;
+    proxysql) echo "${repo_root}/images/proxysql-required-tools.txt" ;;
     *) echo "unknown flavor $1" >&2; return 1 ;;
   esac
 }
@@ -56,6 +57,7 @@ server_binary() {
   case "$1" in
     mysql) echo mysqld ;;
     mariadb) echo mariadbd ;;
+    proxysql) echo proxysql ;;
     *) echo "unknown flavor $1" >&2; return 1 ;;
   esac
 }
@@ -80,6 +82,13 @@ published_digest() {
 # renovate: datasource=docker
 TEST_SHELL_IMAGE="busybox:1.38.0-musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6"
 test_shell_mount=/.cnmsql-test
+
+# MySQL client the ProxySQL smoke test reads the admin interface with, from a
+# second container in the ProxySQL container's network namespace. The ProxySQL
+# image ships no client (the operator's manager speaks the protocol itself);
+# nothing from this image ends up in a published one.
+# renovate: datasource=docker
+TEST_CLIENT_IMAGE="mariadb:11.8.10@sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088"
 
 # test_shell_dir <platform>: a directory holding BusyBox for platform and a link
 # per applet, extracted once.
