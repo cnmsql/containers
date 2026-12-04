@@ -88,7 +88,7 @@ test_shell_mount=/.cnmsql-test
 # image ships no client (the operator's manager speaks the protocol itself);
 # nothing from this image ends up in a published one.
 # renovate: datasource=docker
-TEST_CLIENT_IMAGE="mariadb:11.8.10@sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088"
+TEST_CLIENT_IMAGE="mariadb:11.8.10@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24"
 
 # test_shell_dir <platform>: a directory holding BusyBox for platform and a link
 # per applet, extracted once.
