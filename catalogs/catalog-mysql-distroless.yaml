@@ -11,4 +11,4 @@ spec:
     - series: "8.4"
       image: ghcr.io/cnmsql/cnmsql-instance:8.4.13-202612041857-distroless@sha256:034cc4620aff90ba529bb4e2897a954bb347422e28bf161ca58cfac871e04d4f
     - series: "9.7"
-      image: ghcr.io/cnmsql/cnmsql-instance:9.7.2-202611281820-distroless@sha256:c12c54d592479fbcc43972e39372deb8c8bcc6c0a47c14d23af48cc90eea8604
+      image: ghcr.io/cnmsql/cnmsql-instance:9.7.4-202612071541-distroless@sha256:ab9f9a1ddd14dc5871dde619d2f6c32e10b66973ede0f057a814687d4612f453
