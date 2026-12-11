@@ -156,7 +156,8 @@ refreshed.
 | Percona Server | `8.0` | `ps-80` / `pxb-80` |
 | Percona Server | `8.4` | LTS, `ps-84-lts` / `pxb-84-lts` |
 | Percona Server | `9.7` | LTS, `ps-97-lts` / `pxb-97-lts` (XtraBackup 9.7 is still a release candidate upstream) |
-| MariaDB | `10.11`, `11.4`, `11.8`, `12.3` | LTS; 11.x and 12.x ship the `mysql*` names in `mariadb-*-compat` |
+| MariaDB | `10.11`, `11.4`, `11.8`, `12.3` | LTS; 11.x and later ship the `mysql*` names in `mariadb-*-compat` |
+| MariaDB | `11.5`, `11.6`, `11.7`, `12.0`, `12.1`, `12.2`, `13.0`, `13.1` | Rolling (not LTS): upstream fixes each only until the next series ships, so all but the newest are frozen at their last release |
 | ProxySQL | `3.0` | Stable tier, upstream Debian 12 `.deb` from the GitHub release |
 
 Every image is built for `linux/amd64` and `linux/arm64`.
