@@ -159,6 +159,65 @@ variable "MARIADB" {
       package_version = "1:12.3.4+maria~deb12"
       platforms       = ["linux/amd64", "linux/arm64"]
     },
+    # Rolling (non-LTS) series. Each gets fixes only until the next series
+    # ships, so every one but the newest is frozen at its last release; they stay
+    # buildable so a cluster can run, or upgrade through, any GA series.
+    {
+      series = "11.5"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-11.5-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/11.5/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:11.5.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "11.6"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-11.6-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/11.6/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:11.6.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "11.7"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-11.7-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/11.7/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:11.7.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "12.0"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-12.0-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/12.0/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:12.0.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "12.1"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-12.1-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/12.1/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:12.1.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "12.2"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-12.2-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/12.2/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:12.2.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "13.0"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-13.0-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/13.0/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:13.0.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
+    {
+      series = "13.1"
+      distro = "bookworm"
+      # renovate: datasource=deb depName=mariadb-13.1-server packageName=mariadb-server registryUrl=https://dlm.mariadb.com/repo/mariadb-server/13.1/repo/debian?suite=bookworm&components=main&binaryArch=amd64
+      package_version = "1:13.1.2+maria~deb12"
+      platforms       = ["linux/amd64", "linux/arm64"]
+    },
   ]
 }
 
