@@ -10,7 +10,23 @@ spec:
       image: ghcr.io/cnmsql/cnmsql-mariadb-instance:10.11.20-202611281820-bookworm@sha256:798e017cdc428a076469f951767d64bcc43358333d9042816d84efa79b5f5b57
     - series: "11.4"
       image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.4.14-202611281820-bookworm@sha256:e76095da6a2bb549736441cde867bc55543fc100b12816f458e5f50a043e8d2c
+    - series: "11.5"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.5.2-202612121105-bookworm@sha256:db00a370c1e331a0a4f9624f21e208b1bec8699dde5773c45497a20129826094
+    - series: "11.6"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.6.2-202612121105-bookworm@sha256:165f0f75caf2e7ae56d516d1a51c12e400c9c74e4b0af66b1a808ee57a9c6090
+    - series: "11.7"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.7.2-202612121105-bookworm@sha256:7d92ea27f3e04208693687d8332551a47238733601612e68703ccf220ac2aca3
     - series: "11.8"
       image: ghcr.io/cnmsql/cnmsql-mariadb-instance:11.8.10-202611281820-bookworm@sha256:651ceede9d78a0c48e7e57c6c92c409df7c29b69f389fee47135322fce2535b4
+    - series: "12.0"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.0.2-202612121105-bookworm@sha256:b2c756396b4a36aa9fa83c3b6b330a88eaa800ce3aa0d0c303807bcb8cc4b392
+    - series: "12.1"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.1.2-202612121105-bookworm@sha256:5077271576e47950a5ff040ee5583a975ddf1e0f77ebd6e17047f1046b86b095
+    - series: "12.2"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.2.2-202612121105-bookworm@sha256:e2f8f0527564d3c1e3e71e9cb7dad6bbeebd76ccd14ccee58b94f2c4a1e23595
     - series: "12.3"
       image: ghcr.io/cnmsql/cnmsql-mariadb-instance:12.3.4-202611281820-bookworm@sha256:5ec23f82917fb80ffa2a372d1701996bb6763037ff5f81c1f681240f26ec22a0
+    - series: "13.0"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:13.0.2-202612121105-bookworm@sha256:ffb901570c9406faa18cea8d2b5705ba276dfd2a85c037455737b51888a24565
+    - series: "13.1"
+      image: ghcr.io/cnmsql/cnmsql-mariadb-instance:13.1.2-202612121105-bookworm@sha256:514ec1bddcf0f778ce1c9e032f1924bbfc40f93b7b4167f689830fa721ec3b37
