@@ -239,9 +239,9 @@ variable "PROXYSQL" {
       series = "3.0"
       distro = "bookworm"
       # renovate: datasource=github-release-attachments depName=proxysql-3.0-amd64 packageName=sysown/proxysql
-      amd64 = { tag = "v3.0.13", sha256 = "05b3c8597431dbf60fca38729600c1d756d88f0c877a6532b66aeaed6135b728" }
+      amd64 = { tag = "v3.0.14", sha256 = "bbbed3d2e0c8c67471f673a4f83c2d8a8dbf361b862a0e2211a1a07ad283305a" }
       # renovate: datasource=github-release-attachments depName=proxysql-3.0-arm64 packageName=sysown/proxysql
-      arm64     = { tag = "v3.0.13", sha256 = "5debf5c434fd64884edd0d9c658c64c32994eb0b023991f73fae56c7c9864f02" }
+      arm64     = { tag = "v3.0.14", sha256 = "8a8df315a5cce5e42ccd0bad0aacd0575d085189756838f1d4603e1a947c838b" }
       platforms = ["linux/amd64", "linux/arm64"]
     },
   ]
